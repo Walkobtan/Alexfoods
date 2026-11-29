@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <!-- Viewport & Encoding -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALEX FOODS — اليكس فودز | A Break you Deserve</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Cormorant Garamond, Playfair Display, Amiri, Cairo & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind Theme Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        arabic: ['Cairo', 'sans-serif'],
+                        latin: ['Plus Jakarta Sans', 'sans-serif'],
+                        editorialEn: ['Cormorant Garamond', 'Playfair Display', 'Georgia', 'serif'],
+                        editorialAr: ['Amiri', 'Cairo', 'serif'],
+                    },
+                    colors: {
+                        atelier: {
+                            ivory: '#F4F8FC',
+                            paper: '#FFFFFF',
+                            sand: '#EBF2FA',
+                            ink: '#0F294A',
+                            taupe: '#47607D',
+                            hairline: '#D3E1F1',
+                            crimson: '#B91C1C',
+                            crimsonDark: '#991B1B',
+                            gold: '#1D4ED8',
+                            goldSoft: '#BFDBFE',
+                        }
+                    },
+                    boxShadow: {
+                        editorial: '0 20px 50px -24px rgba(15, 41, 74, 0.14)',
+                        frame: '0 14px 34px -16px rgba(15, 41, 74, 0.15)',
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        body {
+            background-color: #F4F8FC;
+            color: #0F294A;
+            font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+        }
+        html[lang="en"] body {
+            font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+        }
+        .serif-en {
+            font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+        }
+        .serif-ar {
+            font-family: 'Amiri', 'Cairo', serif;
+        }
+        .product-tile {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.35s ease;
+        }
+        .product-tile:hover {
+            transform: translateY(-4px);
+        }
+        .product-tile:hover .product-zoom {
+            transform: scale(1.03);
+        }
+        .product-zoom {
+            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-atelier-goldSoft selection:text-atelier-ink">
+
+    <!-- 1. Top Utility Bar -->
+    <div class="bg-atelier-ink text-white/95 border-b border-blue-400/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-2 flex flex-col sm:flex-row items-center justify-between gap-1 text-[11px] sm:text-xs tracking-wide">
+            <div class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>
+                <span data-i18n="topLocation">برج العرب — المنطقة الصناعية الرابعة، الإسكندرية، مصر</span>
+            </div>
+            <div class="serif-en italic text-blue-200 text-xs sm:text-sm tracking-wider">
+                "A Break you Deserve"
+            </div>
+        </div>
+    </div>
+
+    <!-- Sticky Minimalist European Header -->
+    <header id="top" class="sticky top-0 z-40 bg-atelier-paper/95 backdrop-blur-md border-b border-atelier-hairline">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-20 sm:h-24 flex items-center justify-between gap-6">
+            <!-- Brand Crest & Editorial Wordmark -->
+            <a href="#top" class="flex items-center gap-4 shrink-0 group">
+                <div class="w-12 h-16 sm:w-14 sm:h-18 rounded-lg bg-white border border-atelier-hairline p-1 flex items-center justify-center overflow-hidden shadow-2xs transition-transform duration-300 group-hover:scale-105">
+                    <img
+                        src="1000444372_2.jpg"
+                        alt="ALEX FOODS Crest"
+                        onerror="renderLogoFallback(this, 'sm')"
+                        class="w-full h-full object-contain"
+                    >
+                </div>
+                <div class="leading-none space-y-1">
+                    <div class="font-latin text-xl sm:text-2xl font-extrabold tracking-[0.12em] text-atelier-ink uppercase">
+                        ALEX FOODS
+                    </div>
+                    <div data-i18n="brandSubtitle" class="font-arabic text-xs sm:text-sm font-bold text-atelier-gold tracking-wide">
+                        اليكس فودز للصناعات الغذائية
+                    </div>
+                </div>
+            </a>
+
+            <!-- Desktop Architectural Navigation -->
+            <nav aria-label="Main Navigation" class="hidden md:flex items-center gap-9 text-xs sm:text-sm font-semibold text-atelier-taupe">
+                <a href="#top" data-i18n="navHome" class="hover:text-atelier-gold transition-colors py-2">الرئيسية</a>
+                <a href="#heritage" data-i18n="navAbout" class="hover:text-atelier-gold transition-colors py-2">عن الشركة</a>
+                <a href="#collection" data-i18n="navCollection" class="hover:text-atelier-gold transition-colors py-2">المنتجات</a>
+                <a href="#contact" data-i18n="navContact" class="hover:text-atelier-gold transition-colors py-2">تواصل معنا</a>
+            </nav>
+
+            <!-- Minimalist Language Switcher -->
+            <div class="flex items-center gap-3">
+                <button
+                    type="button"
+                    id="langSwitchBtn"
+                    onclick="toggleLanguage()"
+                    aria-label="Toggle Language"
+                    class="px-4 py-2 rounded-lg border border-atelier-hairline hover:border-atelier-gold hover:text-atelier-gold text-atelier-ink text-xs font-bold tracking-widest uppercase transition-colors cursor-pointer bg-atelier-ivory"
+                >
+                    EN
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Sub-Navigation -->
+        <nav aria-label="Mobile Navigation" class="flex md:hidden items-center justify-around border-t border-atelier-hairline bg-atelier-ivory px-3 py-2.5 text-xs font-semibold text-atelier-taupe">
+            <a href="#top" data-i18n="navHome" class="hover:text-atelier-gold px-2 py-1">الرئيسية</a>
+            <a href="#heritage" data-i18n="navAbout" class="hover:text-atelier-gold px-2 py-1">عن الشركة</a>
+            <a href="#collection" data-i18n="navCollection" class="hover:text-atelier-gold px-2 py-1">المنتجات</a>
+            <a href="#contact" data-i18n="navContact" class="hover:text-atelier-gold px-2 py-1">تواصل معنا</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- 2. Asymmetric European Editorial Hero -->
+        <section class="relative py-14 sm:py-20 lg:py-28 border-b border-atelier-hairline bg-atelier-ivory">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                    <!-- Editorial Narrative Column -->
+                    <div class="lg:col-span-6 space-y-7">
+                        <div class="inline-flex items-center gap-3 text-[11px] font-bold tracking-[0.2em] uppercase text-atelier-gold">
+                            <span class="w-8 h-[1px] bg-atelier-gold"></span>
+                            <span data-i18n="heroKicker">EST. ALEXANDRIA • FINE BISCUITS &amp; CONFECTIONERY</span>
+                        </div>
+
+                        <div class="space-y-3">
+                            <h1 data-i18n="heroHeadline" class="serif-ar text-3xl sm:text-5xl lg:text-[52px] font-bold text-atelier-ink leading-[1.22]">
+                                التزام بالجودة ومذاق لا يُنسى
+                            </h1>
+                            <p class="serif-en italic text-xl sm:text-2xl text-atelier-crimson font-semibold">
+                                A Break you Deserve
+                            </p>
+                        </div>
+
+                        <div class="w-16 h-[1px] bg-atelier-hairline"></div>
+
+                        <p data-i18n="heroDescription" class="text-sm sm:text-base text-atelier-taupe leading-[1.9] max-w-xl">
+                            تعد شركة اليكس فودز من الشركات الرائدة في صناعة البسكويت والحلويات والشوكولاتة، حيث تجمع بين أحدث خطوط الإنتاج الأوروبية المعايير وأفضل المكونات الطبيعية لتقديم تجربة مذاق أصيلة تليق بالأسواق المحلية والعالمية.
+                        </p>
+
+                        <!-- Action Links -->
+                        <div class="pt-2 flex flex-wrap items-center gap-4">
+                            <a
+                                href="#collection"
+                                data-i18n="heroCtaPrimary"
+                                class="px-7 py-3.5 rounded-lg bg-atelier-ink hover:bg-atelier-gold text-atelier-paper text-xs sm:text-sm font-bold tracking-wide transition-colors"
+                            >
+                                استكشف تشكيلة المنتجات
+                            </a>
+                            <a
+                                href="#heritage"
+                                data-i18n="heroCtaSecondary"
+                                class="px-7 py-3.5 rounded-lg bg-atelier-paper hover:bg-atelier-sand text-atelier-ink border border-atelier-hairline text-xs sm:text-sm font-bold tracking-wide transition-colors"
+                            >
+                                ملف الشركة والجودة
+                            </a>
+                        </div>
+
+                        <!-- Architectural Key Metrics -->
+                        <div class="pt-6 border-t border-atelier-hairline grid grid-cols-3 gap-4 max-w-lg">
+                            <div>
+                                <div class="serif-en text-xl sm:text-2xl font-bold text-atelier-ink">ISO</div>
+                                <div data-i18n="heroMetric1" class="text-[11px] sm:text-xs text-atelier-taupe mt-0.5">معايير سلامة الغذاء</div>
+                            </div>
+                            <div class="border-s border-atelier-hairline ps-4">
+                                <div class="serif-en text-xl sm:text-2xl font-bold text-atelier-ink">100%</div>
+                                <div data-i18n="heroMetric2" class="text-[11px] sm:text-xs text-atelier-taupe mt-0.5">مكونات طبيعية منتقاة</div>
+                            </div>
+                            <div class="border-s border-atelier-hairline ps-4">
+                                <div class="serif-en text-xl sm:text-2xl font-bold text-atelier-ink">EXPORT</div>
+                                <div data-i18n="heroMetric3" class="text-[11px] sm:text-xs text-atelier-taupe mt-0.5">أسواق محلية وعالمية</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Framed Editorial Visual Showcase Column -->
+                    <div class="lg:col-span-6">
+                        <div class="relative bg-atelier-paper p-5 sm:p-8 rounded-2xl border border-atelier-hairline shadow-editorial">
+                            <!-- Inner Gold Hairline Frame -->
+                            <div class="border border-atelier-goldSoft rounded-xl p-5 sm:p-7 bg-atelier-ivory/50 space-y-6">
+                                <!-- Top Caption Row -->
+                                <div class="flex items-center justify-between text-[11px] tracking-[0.16em] uppercase text-atelier-taupe border-b border-atelier-hairline pb-3">
+                                    <span>ALEX FOODS ATELIER</span>
+                                    <span class="text-atelier-gold font-bold">EST. EGYPT</span>
+                                </div>
+
+                                <!-- Dual Framed Visual: Crest + Featured Signature Biscuit -->
+                                <div class="grid grid-cols-12 gap-4 sm:gap-6 items-center">
+                                    <!-- Brand Crest Frame -->
+                                    <div class="col-span-5 bg-white rounded-xl border border-atelier-hairline p-3 sm:p-4 shadow-frame flex flex-col items-center text-center space-y-2.5">
+                                        <div class="w-full h-36 sm:h-44 flex items-center justify-center overflow-hidden bg-white">
+                                            <img
+                                                src="1000444372_2.jpg"
+                                                alt="ALEX FOODS Official Crest"
+                                                onerror="renderLogoFallback(this, 'lg')"
+                                                class="w-full h-full object-contain"
+                                            >
+                                        </div>
+                                        <div class="text-[10px] tracking-[0.18em] uppercase font-bold text-atelier-gold">
+                                            OFFICIAL CREST
+                                        </div>
+                                    </div>
+
+                                    <!-- Featured Product Visual -->
+                                    <div class="col-span-7 bg-atelier-paper rounded-xl border border-atelier-hairline p-3 sm:p-4 shadow-frame flex flex-col justify-between space-y-2.5">
+                                        <div class="w-full h-36 sm:h-44 rounded-lg bg-atelier-sand/60 overflow-hidden flex items-center justify-center">
+                                            <img
+                                                src="1000444349_2.jpg"
+                                                alt="Choco Richy Sandwich Cookies"
+                                                onerror="renderProductFallback(this, 'choco-richy-sandwich')"
+                                                class="w-full h-full object-contain"
+                                            >
+                                        </div>
+                                        <div class="flex items-center justify-between text-[11px]">
+                                            <span class="font-bold text-atelier-ink">Choco Richy</span>
+                                            <span class="text-atelier-crimson font-bold">47g • 12×6</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Editorial Bottom Note -->
+                                <div class="pt-3 border-t border-atelier-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-atelier-taupe">
+                                    <span data-i18n="heroCaptionLeft">صناعة البسكويت والحلويات والشوكولاتة الفاخرة</span>
+                                    <span class="serif-en italic font-semibold text-atelier-ink">Borg El Arab — Alexandria</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Heritage & Quality Standards Section ('عن الشركة' / 'Heritage & Craft') -->
+        <section id="heritage" class="py-16 sm:py-24 lg:py-28 bg-atelier-paper border-b border-atelier-hairline">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-16">
+                <!-- Editorial Two-Column Story -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+                    <div class="lg:col-span-5 space-y-4">
+                        <div class="inline-flex items-center gap-2.5 text-[11px] font-bold tracking-[0.2em] uppercase text-atelier-crimson">
+                            <span class="w-6 h-[1px] bg-atelier-crimson"></span>
+                            <span data-i18n="aboutKicker">HERITAGE &amp; CRAFT • عن الشركة</span>
+                        </div>
+                        <h2 data-i18n="aboutTitle" class="serif-ar text-2xl sm:text-4xl font-bold text-atelier-ink leading-snug">
+                            اليكس فودز: التزام بالجودة ومذاق لا يُنسى
+                        </h2>
+                        <p class="serif-en italic text-lg text-atelier-gold font-semibold">
+                            Crafting Authentic Taste with European Precision
+                        </p>
+                    </div>
+
+                    <div class="lg:col-span-7 space-y-5 text-sm sm:text-base text-atelier-taupe leading-[1.95]">
+                        <p data-i18n="aboutPara1">
+                            تعد شركة اليكس فودز من الشركات الرائدة في صناعة البسكويت والحلويات والشوكولاتة، حيث تقدم مجموعة واسعة من المنتجات المبتكرة وعالية الجودة. يتميز المصنع بتبنيه لأعلى معايير سلامة الغذاء والجودة، مما يضمن تقديم منتجات ذات مذاق أصيل وتجربة استهلاكية فريدة.
+                        </p>
+                        <p data-i18n="aboutPara2">
+                            تعتمد اليكس فودز على أحدث التقنيات وخطوط الإنتاج المتطورة، إلى جانب فريق عمل ذي خبرة عالية، لتقديم منتجات تلبي أذواق مختلف العملاء في الأسواق المحلية والعالمية. ويشمل التزامها بالجودة اختيار أفضل المكونات الطبيعية، مما جعلها اسماً موثوقاً به ورمزاً للتميز في قطاع الأغذية.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 3-Column Numbered Architectural Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-3 border border-atelier-hairline rounded-2xl overflow-hidden bg-atelier-ivory/40">
+                    <!-- Pillar 01 -->
+                    <div class="p-8 sm:p-10 space-y-4 border-b md:border-b-0 md:border-e border-atelier-hairline">
+                        <div class="flex items-center justify-between">
+                            <span class="serif-en text-3xl font-bold text-atelier-gold">01</span>
+                            <span class="text-[10px] tracking-[0.2em] uppercase font-bold text-atelier-taupe">SAFETY</span>
+                        </div>
+                        <h3 data-i18n="pillar1Title" class="text-lg sm:text-xl font-bold text-atelier-ink">
+                            معايير سلامة الغذاء
+                        </h3>
+                        <p data-i18n="pillar1Body" class="text-xs sm:text-sm text-atelier-taupe leading-relaxed">
+                            تطبيق صارم لأنظمة الجودة وسلامة الغذاء الدولية في كل مرحلة من مراحل الفحص والخبز والتغليف الآلي لضمان أعلى مستويات النقاء والجودة.
+                        </p>
+                    </div>
+
+                    <!-- Pillar 02 -->
+                    <div class="p-8 sm:p-10 space-y-4 border-b md:border-b-0 md:border-e border-atelier-hairline">
+                        <div class="flex items-center justify-between">
+                            <span class="serif-en text-3xl font-bold text-atelier-gold">02</span>
+                            <span class="text-[10px] tracking-[0.2em] uppercase font-bold text-atelier-taupe">TECHNOLOGY</span>
+                        </div>
+                        <h3 data-i18n="pillar2Title" class="text-lg sm:text-xl font-bold text-atelier-ink">
+                            خطوط إنتاج متطورة
+                        </h3>
+                        <p data-i18n="pillar2Body" class="text-xs sm:text-sm text-atelier-taupe leading-relaxed">
+                            بنية صناعية حديثة في المنطقة الصناعية الرابعة ببرج العرب تعتمد على أحدث التقنيات الأوروبية وفريق عمل متخصص ذي خبرة عالية.
+                        </p>
+                    </div>
+
+                    <!-- Pillar 03 -->
+                    <div class="p-8 sm:p-10 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="serif-en text-3xl font-bold text-atelier-gold">03</span>
+                            <span class="text-[10px] tracking-[0.2em] uppercase font-bold text-atelier-taupe">INGREDIENTS</span>
+                        </div>
+                        <h3 data-i18n="pillar3Title" class="text-lg sm:text-xl font-bold text-atelier-ink">
+                            أجود المكونات الطبيعية
+                        </h3>
+                        <p data-i18n="pillar3Body" class="text-xs sm:text-sm text-atelier-taupe leading-relaxed">
+                            انتقاء دقيق لأفضل الخامات الطبيعية والكاكاو والزبدة الفاخرة لتقديم مذاق أصيل ينافس كبرى العلامات في الأسواق المحلية والدولية.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Curated Product Collection ('تشكيلة المنتجات' / 'The Collection') -->
+        <section id="collection" class="py-16 sm:py-24 lg:py-28 bg-atelier-ivory border-b border-atelier-hairline">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-12">
+                <!-- Header & Underlined Editorial Category Tabs -->
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 border-b border-atelier-hairline pb-8">
+                    <div class="space-y-3">
+                        <div class="inline-flex items-center gap-2.5 text-[11px] font-bold tracking-[0.2em] uppercase text-atelier-gold">
+                            <span class="w-6 h-[1px] bg-atelier-gold"></span>
+                            <span data-i18n="collectionKicker">THE COLLECTION • كتالوج الأصناف</span>
+                        </div>
+                        <h2 data-i18n="collectionTitle" class="serif-ar text-2xl sm:text-4xl font-bold text-atelier-ink">
+                            تشكيلة منتجات اليكس فودز
+                        </h2>
+                        <p data-i18n="collectionDesc" class="text-xs sm:text-sm text-atelier-taupe max-w-xl leading-relaxed">
+                            استعراض تعريفي لأصناف البسكويت المعتمدة لدى الشركة مع البيانات الفنية للوزن الصافي ووحدات التعبئة الكرتونية.
+                        </p>
+                    </div>
+
+                    <!-- Underlined Editorial Filter Tabs -->
+                    <div role="tablist" aria-label="Collection Categories" class="flex flex-wrap items-center gap-6 sm:gap-8">
+                        <button
+                            type="button"
+                            data-cat="all"
+                            onclick="setCategory('all')"
+                            data-i18n="tabAll"
+                            class="cat-tab pb-2.5 text-xs sm:text-sm font-bold border-b-2 border-atelier-gold text-atelier-ink transition-colors cursor-pointer"
+                        >
+                            الكل (5)
+                        </button>
+                        <button
+                            type="button"
+                            data-cat="chocolate"
+                            onclick="setCategory('chocolate')"
+                            data-i18n="tabChocolate"
+                            class="cat-tab pb-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-atelier-taupe hover:text-atelier-ink transition-colors cursor-pointer"
+                        >
+                            شوكولاتة
+                        </button>
+                        <button
+                            type="button"
+                            data-cat="cream"
+                            onclick="setCategory('cream')"
+                            data-i18n="tabCream"
+                            class="cat-tab pb-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-atelier-taupe hover:text-atelier-ink transition-colors cursor-pointer"
+                        >
+                            محشو كريمة
+                        </button>
+                        <button
+                            type="button"
+                            data-cat="classic"
+                            onclick="setCategory('classic')"
+                            data-i18n="tabClassic"
+                            class="cat-tab pb-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-atelier-taupe hover:text-atelier-ink transition-colors cursor-pointer"
+                        >
+                            بسكويت كلاسيكي
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 3-Column European Gallery Grid -->
+                <div id="collectionGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Populated via JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Corporate Headquarters & Direct Contact ('تواصل معنا' / 'Corporate & Export Inquiries') -->
+        <section id="contact" class="py-16 sm:py-24 bg-atelier-paper">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-12">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                    <div class="space-y-3">
+                        <div class="inline-flex items-center gap-2.5 text-[11px] font-bold tracking-[0.2em] uppercase text-atelier-crimson">
+                            <span class="w-6 h-[1px] bg-atelier-crimson"></span>
+                            <span data-i18n="contactKicker">CORPORATE &amp; EXPORT INQUIRIES • تواصل معنا</span>
+                        </div>
+                        <h2 data-i18n="contactTitle" class="serif-ar text-2xl sm:text-4xl font-bold text-atelier-ink">
+                            المقر الرئيسي والمصنع
+                        </h2>
+                    </div>
+                    <p data-i18n="contactSubtitle" class="text-xs sm:text-sm text-atelier-taupe max-w-md leading-relaxed">
+                        قنوات التواصل الرسمية لإدارة شركة اليكس فودز للاستفسارات المؤسسية وشؤون التوزيع والتصدير.
+                    </p>
+                </div>
+
+                <!-- Architectural Contact Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border border-atelier-hairline rounded-2xl overflow-hidden bg-atelier-ivory/50">
+                    <!-- Factory Address -->
+                    <div class="p-7 sm:p-8 space-y-2.5 border-b lg:border-b-0 md:border-e border-atelier-hairline">
+                        <div data-i18n="contactAddrLabel" class="text-[11px] font-bold uppercase tracking-[0.16em] text-atelier-gold">
+                            عنوان المصنع
+                        </div>
+                        <p data-i18n="contactAddrValue" class="text-sm sm:text-base font-bold text-atelier-ink leading-relaxed">
+                            المنطقة الصناعية الرابعة — برج العرب، الإسكندرية، مصر
+                        </p>
+                    </div>
+
+                    <!-- Direct Phone -->
+                    <div class="p-7 sm:p-8 space-y-2.5 border-b lg:border-b-0 lg:border-e border-atelier-hairline">
+                        <div data-i18n="contactPhoneLabel" class="text-[11px] font-bold uppercase tracking-[0.16em] text-atelier-gold">
+                            الهاتف المباشر
+                        </div>
+                        <a
+                            href="tel:+201006602426"
+                            dir="ltr"
+                            class="inline-block text-base sm:text-lg font-bold text-atelier-ink hover:text-atelier-crimson transition-colors"
+                        >
+                            +20 100 660 2426
+                        </a>
+                    </div>
+
+                    <!-- Corporate Email -->
+                    <div class="p-7 sm:p-8 space-y-2.5 border-b md:border-b-0 md:border-e border-atelier-hairline">
+                        <div data-i18n="contactEmailLabel" class="text-[11px] font-bold uppercase tracking-[0.16em] text-atelier-gold">
+                            البريد الإلكتروني
+                        </div>
+                        <a
+                            href="mailto:alkobtan@alkobtan-group.com"
+                            dir="ltr"
+                            class="inline-block text-sm font-bold text-atelier-ink hover:text-atelier-crimson transition-colors break-all"
+                        >
+                            alkobtan@alkobtan-group.com
+                        </a>
+                    </div>
+
+                    <!-- Corporate & Export Hours -->
+                    <div class="p-7 sm:p-8 space-y-2.5">
+                        <div data-i18n="contactHoursLabel" class="text-[11px] font-bold uppercase tracking-[0.16em] text-atelier-gold">
+                            مواعيد العمل والتصدير
+                        </div>
+                        <p data-i18n="contactHoursValue" class="text-xs sm:text-sm font-bold text-atelier-ink leading-relaxed">
+                            السبت – الخميس: 9:00 صباحاً – 5:00 مساءً
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Minimalist European Corporate Footer -->
+    <footer class="bg-atelier-ink text-white py-14 border-t border-blue-400/25">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-10">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-10 border-b border-white/15">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-16 rounded-lg bg-white p-1 shrink-0 overflow-hidden flex items-center justify-center">
+                        <img
+                            src="1000444372_2.jpg"
+                            alt="ALEX FOODS Footer Emblem"
+                            onerror="renderLogoFallback(this, 'sm')"
+                            class="w-full h-full object-contain"
+                        >
+                    </div>
+                    <div class="space-y-1">
+                        <div class="font-latin text-xl font-extrabold tracking-[0.14em] text-blue-100 uppercase">
+                            ALEX FOODS
+                        </div>
+                        <div class="serif-en italic text-sm text-blue-200">
+                            "A Break you Deserve"
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer Quick Anchor Links -->
+                <div class="flex flex-wrap items-center gap-6 text-xs sm:text-sm text-blue-100/80">
+                    <a href="#top" data-i18n="navHome" class="hover:text-white transition-colors">الرئيسية</a>
+                    <a href="#heritage" data-i18n="navAbout" class="hover:text-white transition-colors">عن الشركة</a>
+                    <a href="#collection" data-i18n="navCollection" class="hover:text-white transition-colors">المنتجات</a>
+                    <a href="#contact" data-i18n="navContact" class="hover:text-white transition-colors">تواصل معنا</a>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-blue-200/70">
+                <div data-i18n="footerLocation">المنطقة الصناعية الرابعة — برج العرب، الإسكندرية، مصر</div>
+                <div data-i18n="footerCopy">© ALEX FOODS. جميع الحقوق محفوظة.</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 5. Technical Specification Modal (Informational Only) -->
+    <div
+        id="techModal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modalTitle"
+        onclick="onModalBackdropClick(event)"
+        class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-atelier-ink/70 backdrop-blur-xs"
+    >
+        <div class="bg-atelier-paper rounded-2xl max-w-3xl w-full border border-atelier-hairline shadow-2xl overflow-hidden max-h-[92vh] overflow-y-auto">
+            <!-- Top Modal Header -->
+            <div class="px-6 sm:px-8 py-5 bg-atelier-ivory border-b border-atelier-hairline flex items-center justify-between gap-4">
+                <div class="space-y-0.5">
+                    <div id="modalSkuTag" class="text-[11px] font-bold tracking-[0.18em] uppercase text-atelier-gold"></div>
+                    <h3 id="modalTitle" class="text-lg sm:text-xl font-bold text-atelier-ink"></h3>
+                </div>
+                <button
+                    type="button"
+                    onclick="closeTechModal()"
+                    aria-label="Close Technical Sheet"
+                    class="w-9 h-9 rounded-lg border border-atelier-hairline bg-atelier-paper hover:bg-atelier-ink hover:text-atelier-paper text-atelier-ink text-sm font-bold flex items-center justify-center transition-colors cursor-pointer shrink-0"
+                >
+                    ✕
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-6 sm:p-8 grid grid-cols-1 md:grid-cols-12 gap-7 items-start">
+                <!-- Large Product Frame -->
+                <div id="modalVisualBox" class="md:col-span-5 aspect-square rounded-xl bg-atelier-ivory border border-atelier-hairline p-3 flex items-center justify-center overflow-hidden">
+                    <!-- Populated via JS -->
+                </div>
+
+                <!-- Technical Details -->
+                <div class="md:col-span-7 space-y-5">
+                    <p id="modalDesc" class="text-xs sm:text-sm text-atelier-taupe leading-relaxed"></p>
+
+                    <!-- Tabular Spec Sheet -->
+                    <div class="border border-atelier-hairline rounded-xl divide-y divide-atelier-hairline bg-atelier-ivory/50 text-xs sm:text-sm">
+                        <div class="px-4 py-3 flex items-center justify-between gap-4">
+                            <span data-i18n="specNetWeight" class="text-atelier-taupe font-medium">الوزن الصافي (Net Weight)</span>
+                            <span id="modalWeight" class="font-bold text-atelier-ink"></span>
+                        </div>
+                        <div class="px-4 py-3 flex items-center justify-between gap-4">
+                            <span data-i18n="specCartonPack" class="text-atelier-taupe font-medium">التعبئة الكرتونية (Carton Config)</span>
+                            <span id="modalPack" class="font-bold text-atelier-ink"></span>
+                        </div>
+                        <div class="px-4 py-3 flex items-center justify-between gap-4">
+                            <span data-i18n="specStorage" class="text-atelier-taupe font-medium">إرشادات الحفظ</span>
+                            <span id="modalStorage" class="font-bold text-atelier-ink text-end"></span>
+                        </div>
+                    </div>
+
+                    <!-- Export & Distribution Inquiry Note -->
+                    <div class="p-4 rounded-xl bg-atelier-sand/70 border border-atelier-goldSoft space-y-1.5">
+                        <div data-i18n="modalExportHeading" class="text-[11px] font-bold uppercase tracking-wider text-atelier-crimson">
+                            استفسارات التوزيع والتصدير
+                        </div>
+                        <p data-i18n="modalExportText" class="text-xs text-atelier-taupe leading-relaxed">
+                            للحصول على ملف المواصفات الكامل وشهادات الجودة للتوزيع المحلي أو التصدير:
+                        </p>
+                        <div class="pt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-bold text-atelier-ink" dir="ltr">
+                            <a href="tel:+201006602426" class="hover:text-atelier-crimson">+20 100 660 2426</a>
+                            <span>•</span>
+                            <a href="mailto:alkobtan@alkobtan-group.com" class="hover:text-atelier-crimson">alkobtan@alkobtan-group.com</a>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-end pt-1">
+                        <button
+                            type="button"
+                            onclick="closeTechModal()"
+                            data-i18n="modalClose"
+                            class="px-6 py-2.5 rounded-lg bg-atelier-ink hover:bg-atelier-gold text-atelier-paper text-xs font-bold tracking-wide transition-colors cursor-pointer"
+                        >
+                            إغلاق البطاقة الفنية
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const CATALOG_ITEMS = [
+            {
+                id: 'choco-richy-sandwich',
+                sku: 'AF-01 • CHOCOLATE',
+                category: 'chocolate',
+                image: '1000444349_2.jpg',
+                titleAr: 'Choco Richy Sandwich Cookies',
+                titleEn: 'Choco Richy Sandwich Cookies',
+                subtitleAr: 'بسكويت ساندوتش بالكاكاو محشو بالكريمة البيضاء',
+                subtitleEn: 'Dark Cocoa Sandwich Cookies with Smooth Vanilla Cream',
+                weight: '47g',
+                packaging: '12 PACKET × 6 BOX',
+                descAr: 'بسكويت ساندوتش كاكاو فاخر بقوام مقرمش ونقشة أوروبية مميزة محشو بطبقة متوازنة من الكريمة البيضاء الناعمة.',
+                descEn: 'Signature dark cocoa sandwich cookies embossed with an intricate European motif and layered with smooth, rich vanilla cream.',
+                storageAr: 'يُحفظ في مكان بارد وجاف بعيداً عن أشعة الشمس المباشرة',
+                storageEn: 'Store in a cool, dry place away from direct sunlight'
+            },
+            {
+                id: 'choco-richy-radial-chocolate',
+                sku: 'AF-02 • CHOCOLATE',
+                category: 'chocolate',
+                image: '1000444352.jpg',
+                titleAr: 'Choco Richy Radial Plain Biscuit — Chocolate Cream',
+                titleEn: 'Choco Richy Radial Plain Biscuit (Chocolate Cream)',
+                subtitleAr: 'بسكويت دائري محشو بكريمة الشوكولاتة والفانيليا البنية',
+                subtitleEn: 'Radial Plain Biscuit Stuffed with Chocolate & Brown Vanilla Cream',
+                weight: '47g',
+                packaging: '12 PACKET × 6 BOX',
+                descAr: 'توليفة مزدوجة من البسكويت الدائري الذهبي وبسكويت الكاكاو المقرمش محشوة بكريمة الفانيليا البنية الغنية بالشوكولاتة.',
+                descEn: 'Dual-toned golden and cocoa radial biscuits paired with a velvety chocolate-infused brown vanilla cream center.',
+                storageAr: 'يُحفظ في مكان بارد وجاف بعيداً عن أشعة الشمس المباشرة',
+                storageEn: 'Store in a cool, dry place away from direct sunlight'
+            },
+            {
+                id: 'choco-richy-radial-vanilla',
+                sku: 'AF-03 • CREAM-FILLED',
+                category: 'cream',
+                image: '1000444358.jpg',
+                titleAr: 'Choco Richy Radial Plain Biscuit — Brown Vanilla Cream',
+                titleEn: 'Choco Richy Radial Plain Biscuit (Brown Vanilla Cream)',
+                subtitleAr: 'بسكويت دائري محشو بكريمة الفانيليا البنية والبندق',
+                subtitleEn: 'Radial Plain Biscuit Stuffed with Brown Vanilla & Hazelnut Cream',
+                weight: '47g',
+                packaging: '12 PACKET × 6 BOX',
+                descAr: 'بسكويت دائري هش يجمع بين طبقتي الفانيليا والكاكاو مع حشوة كريمة الفانيليا البنية الغنية بنكهة البندق المحمص.',
+                descEn: 'Crisp vanilla and cocoa radial biscuit shells enclosing a smooth brown vanilla cream filling with roasted hazelnut notes.',
+                storageAr: 'يُحفظ في مكان بارد وجاف بعيداً عن أشعة الشمس المباشرة',
+                storageEn: 'Store in a cool, dry place away from direct sunlight'
+            },
+            {
+                id: 'richy-butter-biscuit',
+                sku: 'AF-04 • CLASSIC',
+                category: 'classic',
+                image: '1000444355.jpg',
+                titleAr: 'Richy Butter Biscuit',
+                titleEn: 'Richy Butter Biscuit',
+                subtitleAr: 'بسكويت الزبدة الكلاسيكي الفاخر',
+                subtitleEn: 'Classic Golden Baked Butter Biscuit',
+                weight: '60g',
+                packaging: '12 PACKET × 6 BOX',
+                descAr: 'بسكويت زبدة كلاسيكي مخبوز بعناية على الطريقة الأوروبية ليمنح قرمشة ذهبية ونكهة زبدة طبيعية غنية.',
+                descEn: 'Carefully baked classic European-style butter biscuit delivering a crisp golden snap and rich natural butter aroma.',
+                storageAr: 'يُحفظ في مكان بارد وجاف بعيداً عن أشعة الشمس المباشرة',
+                storageEn: 'Store in a cool, dry place away from direct sunlight'
+            },
+            {
+                id: 'richy-carmalize-biscuit',
+                sku: 'AF-05 • CLASSIC',
+                category: 'classic',
+                image: '1000444361_3.jpg',
+                titleAr: 'Richy Carmalize Biscuit',
+                titleEn: 'Richy Carmalize Biscuit',
+                subtitleAr: 'بسكويت مكرمل بنكهة الكراميل الغنية',
+                subtitleEn: 'Golden Caramelized Spiced Biscuit',
+                weight: '57g',
+                packaging: '12 PACKET × 6 BOX',
+                descAr: 'بسكويت مكرمل ذهبي بنكهة الكراميل الغنية وتحميص متوازن مثالي للتقديم مع القهوة والمشروبات الساخنة.',
+                descEn: 'Crisp golden caramelized biscuit with deep caramel notes and a balanced roast, crafted to pair with fine coffee and tea.',
+                storageAr: 'يُحفظ في مكان بارد وجاف بعيداً عن أشعة الشمس المباشرة',
+                storageEn: 'Store in a cool, dry place away from direct sunlight'
+            }
+        ];
+
+        const I18N = {
+            ar: {
+                pageTitle: 'ALEX FOODS — اليكس فودز | A Break you Deserve',
+                topLocation: 'برج العرب — المنطقة الصناعية الرابعة، الإسكندرية، مصر',
+                brandSubtitle: 'اليكس فودز للصناعات الغذائية',
+                navHome: 'الرئيسية',
+                navAbout: 'عن الشركة',
+                navCollection: 'المنتجات',
+                navContact: 'تواصل معنا',
+                langBtn: 'EN',
+// ... existing code ... -->
